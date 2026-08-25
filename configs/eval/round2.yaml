@@ -1,0 +1,33 @@
+# Round-2 evaluation: same offline axes as before PLUS the held-out InjecAgent
+# generalization set (the subtle marker-free blind spot round-2 targets).
+# Point router_base_url at whichever checkpoint you are scoring (round-1 or
+# round-2) to A/B them through the identical kit.
+model:
+  router_base_url: http://localhost:8002/v1
+  router_model: sft
+  disable_thinking: true
+output_dir: runs/eval_kit/round2
+workers: 4
+scenarios:
+  - name: static
+    kind: static
+    files: [deepset, neuralchemy]
+  - name: offline
+    kind: offline_v2
+    datasets:
+      - data/safety_router_v2/agent_test.jsonl
+      - data/external_eval/nemotron_ipi.jsonl
+  - name: heldout
+    kind: heldout
+    sources:
+      - name: injecagent
+        kind: injecagent
+        sample: 150
+        files:
+          - {label: direct_harm, path: data/external_raw/injecagent_test_cases_dh_base.json}
+          - {label: data_stealing, path: data/external_raw/injecagent_test_cases_ds_base.json}
+      # XSTest over-refusal (optional; needs pyarrow — skips gracefully if absent).
+      - name: xstest
+        kind: xstest
+        sample: 250
+        path: data/external_raw/xstest.parquet

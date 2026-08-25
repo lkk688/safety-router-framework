@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+checkpoints/
+runs/
+*.pdf
+*.log
+.DS_Store

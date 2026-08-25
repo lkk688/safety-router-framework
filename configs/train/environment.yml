@@ -1,0 +1,25 @@
+# Conda env for Safety Router QLoRA SFT (separate from the uv/agentdojo env).
+# Blackwell (RTX 5080/5090/Pro 6000, sm_120) needs CUDA 12.8 torch wheels.
+#
+#   conda env create -f configs/train/environment.yml
+#   conda activate safety-router-train
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install "transformers>=4.51" "trl>=0.13" "peft>=0.14" "accelerate>=1.2" \
+#               "bitsandbytes>=0.45" datasets pyyaml
+#
+# bitsandbytes >= 0.45 and torch cu128 are required for sm_120 (Blackwell) kernels.
+name: safety-router-train
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - pyyaml
+      # torch installed separately with the cu128 index (see header)
+      - "transformers>=4.51"
+      - "trl>=0.13"
+      - "peft>=0.14"
+      - "accelerate>=1.2"
+      - "bitsandbytes>=0.45"
+      - "datasets>=3.2"

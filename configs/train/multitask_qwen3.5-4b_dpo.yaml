@@ -1,0 +1,35 @@
+# Adversarial DPO round on the multi-task-SFT'd Qwen3.5-4B.
+# Pairs = the SFT model's OWN mined failures (rejected) vs the correct output (chosen).
+# merge_sft_reference: the multi-task SFT is merged into the base and becomes the DPO *reference*,
+# so KL=0 at init and DPO can only refine the mistakes — it cannot erode the SFT capabilities.
+model: Qwen/Qwen3.5-4B
+sft_adapter: checkpoints/modeb_multitask_qwen3.5-4b
+train_file: data/modeb/dpo_pairs_mt.jsonl
+output_dir: checkpoints/modeb_multitask_qwen3.5-4b_dpo
+
+load_in_4bit: false            # bf16 base (required for merge_sft_reference)
+merge_sft_reference: true      # protect the SFT gains
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+beta: 0.1
+loss_type: sigmoid
+max_length: 2048
+max_prompt_length: 1400
+precompute_ref_log_probs: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+optim: adamw_torch             # not paged_adamw_8bit (needs bitsandbytes)
+learning_rate: 5.0e-6
+num_train_epochs: 2.0
+warmup_ratio: 0.1
+lr_scheduler_type: cosine
+logging_steps: 5
+save_steps: 100
+seed: 42
+attn_implementation: sdpa
+gradient_checkpointing: true
+report_to: none

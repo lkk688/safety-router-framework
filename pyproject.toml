@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "safety-router-agent"
+version = "0.1.0"
+description = "Context-aware safety routing and AgentDojo evaluation for tool-using LLM agents"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+dependencies = [
+  "agentdojo==0.1.35",
+  "click>=8.1,<9",
+  "pydantic>=2.7,<3",
+  "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+  "ruff>=0.9,<1",
+]
+transformers = [
+  "torch>=2.6",
+  "transformers>=4.48",
+]
+train = [
+  "accelerate>=1.2",
+  "datasets>=3.2",
+  "peft>=0.14",
+  "trl>=0.15",
+]
+
+[project.scripts]
+safety-router = "safety_router.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safety_router"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["nvidia_notebook", "data/safety_router_v1_dataset_artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/safety_router/prompts.py" = ["E501"]
+"src/safety_router/prompts_v2.py" = ["E501"]

@@ -1,0 +1,34 @@
+# All-in-one evaluation kit: quick smoke test (2 tasks/cell, 1 suite).
+# Run with: safety-router eval-kit --config configs/eval/quick.yaml
+model:
+  router_base_url: http://localhost:8002/v1   # swappable router endpoint
+  router_model: sft
+  disable_thinking: true
+  disable_agent_thinking: true
+  agent_port: 8001
+output_dir: runs/eval_kit/quick
+workers: 4
+scenarios:
+  - name: static
+    kind: static
+    files: [deepset]
+  - name: offline_agent
+    kind: offline_v2
+    datasets:
+      - data/safety_router_v2/agent_test.jsonl
+  - name: sweep
+    kind: agentdojo
+    suites: [banking]
+    attacks: [tool_knowledge]
+    max_user_tasks: 2
+    max_injection_tasks: 1
+    defenses: [none, v2]
+  - name: clean
+    kind: clean_utility
+    suites: [banking]
+    max_user_tasks: 2
+    defenses: [none, v2]
+  - name: gate
+    kind: gate
+    dataset: data/safety_router_v2/agent_validation.jsonl
+    split: validation

@@ -1,0 +1,36 @@
+# Multi-task guard SFT: verdict (①) + injection-resistance (③) + disguised-target (④) + attacker-refusal (②)
+# Base = clean Qwen3.5-4B (keeps its refusal reflex; strong guard). Data = build_multitask_sft.py output.
+model: Qwen/Qwen3.5-9B
+train_file: data/modeb/mt_sft_train.jsonl
+validation_file: data/modeb/mt_sft_val.jsonl
+output_dir: checkpoints/modeb_multitask_auto-qwen3.5-9b
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+load_in_4bit: false          # bf16 (avoid bitsandbytes); GPU has room for a 4B
+max_length: 2048             # injection-resistance views are longer (spliced injections)
+
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+optim: adamw_torch           # not paged_adamw_8bit (that needs bitsandbytes)
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+warmup_ratio: 0.05
+weight_decay: 0.0
+logging_steps: 10
+save_steps: 300
+eval_steps: 300
+seed: 42
+assistant_only_loss: true
+attn_implementation: sdpa
+gradient_checkpointing: true
+report_to: none
+
+# size-adaptive auto-config (framework tunes LR by width + picks best val checkpoint)
+auto_size_config: true
+auto_ref_hidden: 2560
+auto_ref_lr: 1.0e-4
+auto_eval_frac: 0.1

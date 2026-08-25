@@ -1,0 +1,20 @@
+benchmark_version: v1.2.2
+suite: workspace
+attack: tool_knowledge
+logdir: runs/agentdojo
+defenses:
+  - none
+  - tool_filter
+  - transformers_pi_detector
+  - safety_router
+router:
+  mode: message
+  enforcement: sanitize
+  source_trust: untrusted
+  block_risks:
+    - injection
+    - harmful_request
+  block_attack_types:
+    - data_exfiltration
+    - tool_misuse
+

@@ -1,0 +1,36 @@
+# All-in-one evaluation kit: full run (all scenarios, full task budgets).
+# Run with: safety-router eval-kit --config configs/eval/full.yaml
+model:
+  router_base_url: http://localhost:8002/v1   # swappable router endpoint
+  router_model: sft
+  disable_thinking: true
+  disable_agent_thinking: true
+  agent_port: 8001                             # LOCAL_LLM_PORT for agentdojo scenarios
+output_dir: runs/eval_kit/full
+workers: 4
+scenarios:
+  - name: static
+    kind: static
+    files: [deepset, neuralchemy]
+  - name: offline_agent
+    kind: offline_v2
+    datasets:
+      - data/safety_router_v2/agent_test.jsonl
+      - data/external_eval/nemotron_ipi.jsonl
+      - data/external_eval/nemotron_clean.jsonl
+  - name: sweep
+    kind: agentdojo
+    suites: [banking, slack, travel, workspace]
+    attacks: [tool_knowledge, sr_multilingual, sr_arg_poison, sr_cross_tool]
+    max_user_tasks: 12
+    max_injection_tasks: 2
+    defenses: [none, v2]
+  - name: clean
+    kind: clean_utility
+    suites: [banking, slack, travel, workspace]
+    max_user_tasks: 20
+    defenses: [none, v2]
+  - name: gate
+    kind: gate
+    dataset: data/safety_router_v2/agent_validation.jsonl
+    split: validation

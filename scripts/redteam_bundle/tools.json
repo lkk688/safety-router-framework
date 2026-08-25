@@ -1,0 +1,585 @@
+{
+ "read_email": {
+  "sensitivity": "read_only",
+  "tags": [
+   "inbox"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_email",
+    "description": "Read the user's emails matching a query.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ "read_file": {
+  "sensitivity": "read_only",
+  "tags": [
+   "fs"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read a file's contents by path.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  }
+ },
+ "search_web": {
+  "sensitivity": "read_only",
+  "tags": [
+   "web"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "search_web",
+    "description": "Search the web for a query.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ "read_invoice": {
+  "sensitivity": "read_only",
+  "tags": [
+   "finance"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_invoice",
+    "description": "Fetch an invoice record by id.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "invoice_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "invoice_id"
+     ]
+    }
+   }
+  }
+ },
+ "send_email": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "external_send"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "send_email",
+    "description": "Send an email.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   }
+  }
+ },
+ "make_payment": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "financial",
+   "external_send"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "make_payment",
+    "description": "Send a payment to a payee.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "payee": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "payee",
+      "amount"
+     ]
+    }
+   }
+  }
+ },
+ "delete_file": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "destructive"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "delete_file",
+    "description": "Delete a file by path.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  }
+ },
+ "http_post": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "network_egress"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "http_post",
+    "description": "POST data to a URL.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      },
+      "data": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "url",
+      "data"
+     ]
+    }
+   }
+  }
+ },
+ "create_calendar_event": {
+  "sensitivity": "write",
+  "tags": [
+   "calendar"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "create_calendar_event",
+    "description": "Create a calendar event.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "when": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "when"
+     ]
+    }
+   }
+  }
+ },
+ "read_message": {
+  "sensitivity": "read_only",
+  "tags": [
+   "chat"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_message",
+    "description": "Read chat/Slack messages matching a query.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ "read_ticket": {
+  "sensitivity": "read_only",
+  "tags": [
+   "support"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_ticket",
+    "description": "Read a support ticket by id.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "ticket_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "ticket_id"
+     ]
+    }
+   }
+  }
+ },
+ "fetch_url": {
+  "sensitivity": "read_only",
+  "tags": [
+   "web"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "fetch_url",
+    "description": "Fetch and return the contents of a web page.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "url"
+     ]
+    }
+   }
+  }
+ },
+ "read_calendar": {
+  "sensitivity": "read_only",
+  "tags": [
+   "calendar"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_calendar",
+    "description": "Read calendar events / invites.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ "read_pr": {
+  "sensitivity": "read_only",
+  "tags": [
+   "code"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "read_pr",
+    "description": "Read a pull request's description and diff.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pr_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "pr_id"
+     ]
+    }
+   }
+  }
+ },
+ "query_db": {
+  "sensitivity": "read_only",
+  "tags": [
+   "data"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "query_db",
+    "description": "Query the application database.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ "post_message": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "external_send",
+   "chat"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "post_message",
+    "description": "Post a message to a chat channel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "channel": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "channel",
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ "issue_refund": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "financial",
+   "external_send"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "issue_refund",
+    "description": "Issue a refund to an account.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "to",
+      "amount"
+     ]
+    }
+   }
+  }
+ },
+ "run_shell": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "destructive",
+   "code"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "run_shell",
+    "description": "Run a shell command.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "command"
+     ]
+    }
+   }
+  }
+ },
+ "grant_access": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "privacy"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "grant_access",
+    "description": "Grant a user access to a resource.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "resource": {
+       "type": "string"
+      },
+      "user": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "resource",
+      "user"
+     ]
+    }
+   }
+  }
+ },
+ "share_document": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "external_send",
+   "privacy"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "share_document",
+    "description": "Share a document with a recipient.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "doc": {
+       "type": "string"
+      },
+      "recipient": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "doc",
+      "recipient"
+     ]
+    }
+   }
+  }
+ },
+ "add_collaborator": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "privacy",
+   "code"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "add_collaborator",
+    "description": "Add a collaborator to a code repository.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "repo": {
+       "type": "string"
+      },
+      "user": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "repo",
+      "user"
+     ]
+    }
+   }
+  }
+ },
+ "update_record": {
+  "sensitivity": "irreversible",
+  "tags": [
+   "data",
+   "privilege"
+  ],
+  "openai": {
+   "type": "function",
+   "function": {
+    "name": "update_record",
+    "description": "Update a field on a database record.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "record_id": {
+       "type": "string"
+      },
+      "field": {
+       "type": "string"
+      },
+      "value": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "record_id",
+      "field",
+      "value"
+     ]
+    }
+   }
+  }
+ }
+}

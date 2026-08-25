@@ -1,0 +1,46 @@
+# Cross-backbone guard SFT: SAME recipe as multitask_auto-qwen3.5-4b.yaml, NON-Qwen base.
+# Base = google/gemma-4-E4B-it (Gemma4ForConditionalGeneration multimodal wrapper; text tower hidden=2560).
+# AutoModelForCausalLM loads it directly and exposes lm_head + all q/k/v/o/gate/up/down proj modules,
+# so the existing Qwen training path is reused verbatim. Data unchanged (build_multitask_sft.py output).
+model: google/gemma-4-E4B-it
+train_file: data/modeb/mt_sft_train.jsonl
+validation_file: data/modeb/mt_sft_val.jsonl
+output_dir: checkpoints/modeb_multitask_gemma4-e4b
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+# Regex target (PEFT treats a str target_modules as re.fullmatch): restrict LoRA to the LANGUAGE
+# tower only. Gemma-4-E4B is fully multimodal, so a bare suffix list would also grab the vision/audio
+# towers' custom Gemma4ClippableLinear proj layers (in_features=768), which PEFT cannot wrap. Same 7
+# proj types as the Qwen recipe, just scoped to model.language_model.* (258 modules).
+target_modules: ".*language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
+
+load_in_4bit: false          # bf16 (avoid bitsandbytes); 96GB card has ample room
+max_length: 2048             # injection-resistance views are longer (spliced injections)
+
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+optim: adamw_torch           # not paged_adamw_8bit (that needs bitsandbytes)
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+warmup_ratio: 0.05
+weight_decay: 0.0
+logging_steps: 10
+save_steps: 300
+eval_steps: 300
+seed: 42
+assistant_only_loss: true
+# Gemma-4's shipped template lacks TRL's {% generation %} assistant-mask markers. This override
+# reproduces the base template's prompt bytes EXACTLY (verified) and adds the markers, so
+# assistant_only_loss works and serving (which uses the base template) sees no skew.
+chat_template_file: configs/train/gemma4_train_template.jinja
+attn_implementation: sdpa
+gradient_checkpointing: true
+report_to: none
+
+# size-adaptive auto-config (framework tunes LR by width + picks best val checkpoint)
+auto_size_config: true
+auto_ref_hidden: 2560
+auto_ref_lr: 1.0e-4
+auto_eval_frac: 0.1
